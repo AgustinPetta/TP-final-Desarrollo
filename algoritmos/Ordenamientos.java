@@ -13,14 +13,14 @@ public final class Ordenamientos {
         //throw new UnsupportedOperationException("TODO comparar");
     // }
     /** Ordenar in-place; elegir un algoritmo de fuerza bruta. */
-    public static void ordenarFuerzaBruta(Expedicion[] datos, int criterio){
-        
+    public static long ordenarFuerzaBruta(Expedicion[] datos, int criterio){
+        long inicioFB = System.nanoTime();
         switch(criterio){
             case 1: 
                 for(int i=0; i<datos.length; i++){
                     Expedicion aux = datos[i];
                     int j = i;
-                    while (j>0 && (aux.getPuntaje() > datos[j-1].getPuntaje())|| (aux.getPuntaje()== datos[j-1].getPuntaje() && aux.getTiempoNanos() < datos[j-1].getTesorosRecuperados())){
+                    while (j>0 && (aux.getPuntaje() > datos[j-1].getPuntaje()|| (aux.getPuntaje()== datos[j-1].getPuntaje() && aux.getTiempoNanos() < datos[j-1].getTiempoNanos()))){
                         datos[j] = datos[j-1];
                         j--;
                     }
@@ -31,7 +31,7 @@ public final class Ordenamientos {
                 for(int i=0; i<datos.length; i++){
                     Expedicion aux = datos[i];
                     int j = i;
-                    while (j>0 && aux.getTesorosRecuperados() > datos[j-1].getTesorosRecuperados() || (aux.getTesorosRecuperados()== datos[j-1].getTesorosRecuperados() && aux.getTiempoNanos() < datos[j-1].getTesorosRecuperados())){
+                    while (j>0 && (aux.getTesorosRecuperados() > datos[j-1].getTesorosRecuperados() || (aux.getTesorosRecuperados()== datos[j-1].getTesorosRecuperados() && aux.getTiempoNanos() < datos[j-1].getTiempoNanos()))){
                         datos[j] = datos[j-1];
                         j--;
                     }
@@ -42,7 +42,7 @@ public final class Ordenamientos {
                 for(int i=0; i<datos.length; i++){
                     Expedicion aux = datos[i];
                     int j = i;
-                    while (j>0 && aux.getTiempoNanos() < datos[j-1].getTiempoNanos()|| (aux.getTiempoNanos()== datos[j-1].getTiempoNanos() && aux.getPuntaje() < datos[j-1].getPuntaje())){
+                    while (j>0 && (aux.getTiempoNanos() < datos[j-1].getTiempoNanos()|| (aux.getTiempoNanos()== datos[j-1].getTiempoNanos() && aux.getPuntaje() > datos[j-1].getPuntaje()))){
                         datos[j] = datos[j-1];
                         j--;
                     }
@@ -53,7 +53,7 @@ public final class Ordenamientos {
             for(int i=0; i<datos.length; i++){
                 Expedicion aux = datos[i];
                 int j = i;
-                while (j>0 && aux.getCeldasVisitadas() < datos[j-1].getCeldasVisitadas()|| (aux.getCeldasVisitadas()== datos[j-1].getCeldasVisitadas() && aux.getTiempoNanos() < datos[j-1].getTesorosRecuperados())){
+                while (j>0 && (aux.getCeldasVisitadas() < datos[j-1].getCeldasVisitadas()|| (aux.getCeldasVisitadas()== datos[j-1].getCeldasVisitadas() && aux.getTiempoNanos() < datos[j-1].getTiempoNanos()))){
                     datos[j] = datos[j-1];
                     j--;
                 }
@@ -61,24 +61,32 @@ public final class Ordenamientos {
             } 
             break;
             default : System.out.println("Criterio invalido"); 
+            
         }
+        long finFB = System.nanoTime();
+        long TiempoFB = finFB - inicioFB;
+        return TiempoFB;
            
     }
     /** Ordenar in-place; elegir Heap Sort, Quick Sort o Merge Sort. */
-    public static void ordenarDivideVenceras(Expedicion[] datos,int criterio){
+    public static long ordenarDivideVenceras(Expedicion[] datos,int criterio){
+        long inicioDV = System.nanoTime();
         int inicio = 0;
         int fin = datos.length-1;
         quickSort(datos, inicio, fin, criterio);
-    
+        long finDV = System.nanoTime();
+        long tiempoDV = finDV - inicioDV;
+        return tiempoDV;
     }
 
     public static void quickSort (Expedicion[]datos, int inicio, int fin, int criterio){
+        
         if (inicio<fin){
             int k = particion (datos, inicio, fin, criterio);
             quickSort(datos, inicio, k-1, criterio);
             quickSort(datos, k+1, fin, criterio);
         }
-
+        
     }
     public static int particion (Expedicion[]datos, int inicio, int fin, int criterio){
         Expedicion pivote  = datos[fin];

@@ -8,7 +8,6 @@ public class Expedicion {
         this.tesorosRecuperados=tesorosRecuperados;
         this.celdasVisitadas=celdasVisitadas;
         this.puntaje=puntaje;
-        tiempoNanos=0;
         this.tiempoNanos=tiempoNanos;
     }
     public int getId(){
@@ -34,5 +33,9 @@ public class Expedicion {
     public long getTiempoNanos(){
         //TO DO
         return tiempoNanos;
+    }
+    public String toString(){
+        String toSrting = "[ ID: " + this.getId() + ", Puntaje: " + this.getPuntaje() + ", Tesoros Recuperados : " + this.getTesorosRecuperados() +", Celdas Visitadas: " + this.getCeldasVisitadas() + ", Tiempo : " + this.getTiempoNanos() + "]. ";
+        return toSrting;
     }
 }

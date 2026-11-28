@@ -14,7 +14,8 @@ public class Main {
     } catch (java.io.UnsupportedEncodingException e) {
         e.printStackTrace();
     }
-    
+        // int f = sc.nextInt();
+        // int c = sc.nextInt();
         Ciudad ciudad=crearCiudad();
         Explorador[] exploradores=crearExploradores();
         Expedicion[] arrExpediciones = DatosIniciales.crearExpediciones(30, 50);
@@ -47,6 +48,7 @@ public class Main {
                     }
                     Expedicion[] copia = arrExpediciones.clone();
                     System.out.println("Elija el tipo de ordenamiento a usar: ");
+                    System.out.println("\n1. Fuerza Bruta 2. Divide y Venceras ");
                     int tipoAlg = sc.nextInt();
                     if (tipoAlg == 1) {
                         Ordenamientos.ordenarFuerzaBruta(copia, criterio);
@@ -58,7 +60,7 @@ public class Main {
                     }
                     System.out.println("EXPEDICIONES ORDENADAS" );
                     for (int i = 0; i < copia.length; i++) {
-                        System.out.println(copia[i]);
+                        System.out.println(copia[i].toString());
                     }
                     break;
                 default: System.out.println("Opción inválida");
@@ -69,8 +71,27 @@ public class Main {
 
 public static Ciudad crearCiudad(){
     //utilizo el metodo de la clase DatosIniciales
-    Ciudad ciudad = DatosIniciales.crearCiudad();
-    return ciudad;
+    Random r = new Random();
+    final int filas = 30;
+    final int columnas = 50;
+    Ciudad ciudadR = new Ciudad(filas, columnas);
+    for(int i = 0;i<filas;i++){
+        for(int j=0;j<columnas;j++){
+            int dado = r.nextInt(100);
+            if (dado<20){
+                ciudadR.modificar(i, j, null);
+            }else if(dado<25){
+                int valorTesoro = 2;
+                ciudadR.modificar(i, j, new Sector(2, valorTesoro));
+            }else if(dado<40){
+                int valorTrampa = 1;
+                ciudadR.modificar(i, j, new Sector(3, valorTrampa));
+            }else {
+                ciudadR.modificar(i, j, new Sector(1,0));
+            }
+        }
+    }
+    return ciudadR;
 }
 
 public static Explorador[] crearExploradores()
