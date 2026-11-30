@@ -7,9 +7,8 @@ import tp.modelo.Expedicion;
 public class ExperimentosTiempo {
 
     public static void main(String[] args) {
-        int[] tamanios = {100, 500, 1000};
+        int[] expediciones = {1000, 5000, 7500, 10000, 15000};
         int criterio = Ordenamientos.PUNTAJE; // Criterio 1: Puntaje (con desempate por tiempo)
-
         for (int escenario = 1; escenario <= 3; escenario++) {
             if (escenario == 1) {
                 System.out.println("\n=== ESCENARIO 1: DATOS DESORDENADOS ===");
@@ -21,8 +20,8 @@ public class ExperimentosTiempo {
 
             System.out.println("Cantidad\tFuerza Bruta (ms)\tQuickSort (ms)");
 
-            for (int i = 0; i < tamanios.length; i++) {
-                int n = tamanios[i];
+            for (int i = 0; i < expediciones.length; i++) {
+                int n = expediciones[i];
 
                 // Generamos el lote base reproducible con semilla fija
                 Expedicion[] base = DatosIniciales.crearExpediciones(n, 50L);
